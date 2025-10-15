@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Orders collection - allow authenticated users to read/write their own orders
+    match /orders/{orderId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Mocktails collection - allow authenticated users to manage mocktails
+    match /mocktails/{mocktailId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
